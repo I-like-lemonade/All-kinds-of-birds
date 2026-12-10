@@ -281,7 +281,9 @@ function displayBirds() {
     const filtered = birds.filter(bird => {
         const matchesCategory =
             selectedCategory === "All" ||
-            bird.category === selectedCategory;
+            (Array.isArray(bird.category)
+                ? bird.category.includes(selectedCategory)
+                : bird.category === selectedCategory);
 
         const matchesSearch =
             bird.name.toLowerCase().includes(query) ||
