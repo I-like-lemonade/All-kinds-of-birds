@@ -1,11 +1,3 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BirdWatch - Bird Encyclopedia</title>
-<link rel="icon" type="image/png" href="
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -283,6 +275,7 @@ let selectedCategory = "All";
 const grid = document.getElementById("birdGrid");
 const search = document.getElementById("search");
 
+
 function displayBirds() {
     const query = search.value.toLowerCase();
 
@@ -293,13 +286,14 @@ function displayBirds() {
                 ? bird.category.includes(selectedCategory)
                 : bird.category === selectedCategory);
 
-    const matchesSearch =
+        const matchesSearch =
+            bird.name.toLowerCase().includes(query) ||
+            bird.description.toLowerCase().includes(query) ||
+            (Array.isArray(bird.category)
+                ? bird.category.join(" ").toLowerCase().includes(query)
+                : bird.category.toLowerCase().includes(query));
+
         return matchesCategory && matchesSearch;
-        bird.name.toLowerCase().includes(query) ||
-        bird.description.toLowerCase().includes(query) ||
-        (Array.isArray(bird.category)
-            ? bird.category.join(" ").toLowerCase().includes(query)
-            : bird.category.toLowerCase().includes(query));
     });
 
     grid.innerHTML = "";
@@ -311,7 +305,11 @@ function displayBirds() {
         card.innerHTML = `
             <img src="${bird.image}" alt="${bird.name}">
             <div class="bird-info">
-                <span class="category">${bird.category}</span>
+                <span class="category">
+                    ${Array.isArray(bird.category)
+                        ? bird.category.join(", ")
+                        : bird.category}
+                </span>
                 <h3>${bird.name}</h3>
                 <p>${bird.description}</p>
             </div>
