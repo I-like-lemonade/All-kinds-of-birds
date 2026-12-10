@@ -285,11 +285,12 @@ function displayBirds() {
                 ? bird.category.includes(selectedCategory)
                 : bird.category === selectedCategory);
 
-        const matchesSearch =
-            bird.name.toLowerCase().includes(query) ||
-            bird.description.toLowerCase().includes(query);
-
-        return matchesCategory && matchesSearch;
+    const matchesSearch =
+        bird.name.toLowerCase().includes(query) ||
+        bird.description.toLowerCase().includes(query) ||
+        (Array.isArray(bird.category)
+            ? bird.category.join(" ").toLowerCase().includes(query)
+            : bird.category.toLowerCase().includes(query));
     });
 
     grid.innerHTML = "";
