@@ -294,6 +294,7 @@ function displayBirds() {
                 : bird.category === selectedCategory);
 
     const matchesSearch =
+        return matchesCategory && matchesSearch;
         bird.name.toLowerCase().includes(query) ||
         bird.description.toLowerCase().includes(query) ||
         (Array.isArray(bird.category)
